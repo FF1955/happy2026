@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 新年快乐 - 海峰</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif SC for elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: radial-gradient(circle at center, #1a2a6c, #b21f1f, #fdbb2d); /* Fallback */
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            /* Prevent text selection for app-like feel */
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Golden Text Effect */
+        .text-gold {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Slow Pulse Animation for Background Elements */
+        @keyframes breathe {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+        
+        .glow-bg {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(191, 149, 63, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            animation: breathe 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Entrance Animations */
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-900 { animation-delay: 0.9s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Subtle floating line */
+        .separator {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #BF953F, transparent);
+            width: 100px;
+            margin: 2rem auto;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center relative p-6 text-center cursor-pointer" onclick="celebrate(event)">
+
+    <!-- Background decorative glow -->
+    <div class="glow-bg"></div>
+
+    <!-- Main Content Container -->
+    <div class="z-10 max-w-lg w-full">
+        
+        <!-- Year -->
+        <div class="fade-in-up delay-100 mb-2">
+            <span class="text-xl tracking-[0.5em] text-gray-400 uppercase font-light">Happy New Year</span>
+        </div>
+        
+        <h1 class="fade-in-up delay-300 text-7xl md:text-8xl font-bold text-gold tracking-tighter mb-4" style="font-family: 'Times New Roman', serif;">
+            2026
+        </h1>
+
+        <!-- Decorative Line -->
+        <div class="fade-in-up delay-500 separator"></div>
+
+        <!-- Greeting Text -->
+        <div class="fade-in-up delay-700 space-y-6">
+            <h2 class="text-2xl md:text-3xl font-medium text-white tracking-widest">
+                岁序常易 · 华章日新
+            </h2>
+            
+            <p class="text-gray-300 leading-loose text-base md:text-lg font-light opacity-90">
+                愿你在新的一年里<br>
+                目光所至皆为星海<br>
+                步履所往皆是坦途<br>
+                <span class="text-gold block mt-2 text-sm md:text-base">保持热爱，共赴山海</span>
+            </p>
+        </div>
+
+        <!-- Signature -->
+        <div class="fade-in-up delay-900 mt-12">
+            <p class="text-sm text-gray-500 mb-2 tracking-widest uppercase">From</p>
+            <p class="text-2xl text-gold font-bold tracking-widest border-b border-yellow-700/30 inline-block pb-1">
+                海峰
+            </p>
+        </div>
+
+        <!-- Interactive Hint -->
+        <div class="absolute bottom-10 left-0 right-0 fade-in-up" style="animation-delay: 2s;">
+            <p class="text-xs text-gray-600 tracking-widest animate-pulse">
+                - 点击屏幕 开启好运 -
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Initial Celebration on Load
+        window.onload = function() {
+            setTimeout(launchFireworks, 500);
+            setTimeout(launchFireworks, 1200);
+            setTimeout(launchFireworks, 2000);
+        };
+
+        // Main celebration function
+        function celebrate(e) {
+            // Origin based on click position, or random if triggered automatically without event
+            let origin = { x: 0.5, y: 0.5 };
+            
+            if (e && e.clientX) {
+                origin = {
+                    x: e.clientX / window.innerWidth,
+                    y: e.clientY / window.innerHeight
+                };
+            }
+
+            // Burst 1: Particles
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: origin,
+                colors: ['#BF953F', '#FCF6BA', '#FFFFFF', '#FF0000'],
+                disableForReducedMotion: true,
+                zIndex: 100
+            });
+
+            // Burst 2: Gold stars specific
+            confetti({
+                shapes: ['star'],
+                colors: ['#BF953F', '#FBF5B7'],
+                particleCount: 30,
+                spread: 100,
+                origin: origin,
+                scalar: 1.2,
+                drift: 0,
+                gravity: 1.2,
+                zIndex: 100
+            });
+        }
+
+        // Automatic fireworks sequence
+        function launchFireworks() {
+            var duration = 3000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var randomInRange = (min, max) => Math.random() * (max - min) + min;
+
+            // Fire from sides
+            confetti({
+                particleCount: 50,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#BF953F', '#ffffff']
+            });
+            confetti({
+                particleCount: 50,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#BF953F', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
